@@ -13,10 +13,21 @@ datasource db {
 }
 
 //modello che rappresenta la tabella dei libri
- model book{
+ model Book{
     id            Int   @id @default(autoincrement())   
     title         String
     description   String
     author        String
     price         Float
+    categoryId    Int                                                          //contiene la chiave esterna
+    category      Category @relation(fields:[categoryId], references: [id])   //rappresenta il collegamento con il model category, categoryId è il campo che contiene la chiave esterna
+}
+
+//modello per le categorie
+model Category{
+  id                    Int @id @default(autoincrement())
+  name                  String @unique                      //non può essercene un'altra uguale
+  createdAt DateTime    @default(now())
+  updatedAt DateTime    @updatedAt
+  books                 Book[]
 }
