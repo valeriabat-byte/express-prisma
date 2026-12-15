@@ -14,9 +14,33 @@ async function main() {
             { name: 'Fantasy' },                    //il campo, con 3 opzioni diverse
             { name: 'Horror' },
             { name: 'Romance' },
-        ]
+        ],
+        skipDuplicates: true,
+    });
+    const fantasy = await prisma.category.findUnique({ where: { name: 'Fantasy' } });
+    const horror = await prisma.category.findUnique({ where: { name: 'Horror' } });
+
+    await prisma.book.createMany({
+        data: [
+            {
+                title: 'Il Signore degli Anelli',
+                description: 'Un viaggio epico nella Terra di Mezzo',
+                author: 'J.R.R. Tolkien',
+                price: 19.99,
+                categoryId: fantasy.id,
+            },
+            {
+                title: 'Shining',
+                description: 'Un inverno isolato all Overlook Hotel',
+                author: 'Stephen King',
+                price: 14.5,
+                categoryId: horror.id,
+            },
+        ],
     });
 };
+
+
 main()
 
     .then(async () => {
