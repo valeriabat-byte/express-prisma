@@ -1,5 +1,5 @@
 import express from 'express';
-import router from './routers/aiRouter.js';
+import router from './routers/bookRouter.js';
 import errorHandler from './middlewares/errorHandler.js';
 import notFound from './middlewares/notFound.js';
 

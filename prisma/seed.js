@@ -19,6 +19,7 @@ async function main() {
     });
     const fantasy = await prisma.category.findUnique({ where: { name: 'Fantasy' } });
     const horror = await prisma.category.findUnique({ where: { name: 'Horror' } });
+    const romance = await prisma.category.findUnique({ where: { name: 'Romance' } });
 
     await prisma.book.createMany({
         data: [
